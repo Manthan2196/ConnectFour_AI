@@ -9,13 +9,12 @@
 <body>
     <main class="shell">
         <section class="panel hero">
-            <p class="eyebrow">Deployable Flask Edition</p>
             <h1>Connect Four AI</h1>
-            <p class="lede">Play your Connect Four project in the browser with the same adversarial-search idea, now packaged for Render deployment.</p>
+            <p class="lede">Choose a game mode and start playing.</p>
             <form action="{{ url_for('choose_mode') }}" method="post" class="mode-form">
                 <button type="submit" name="game_mode" value="human_vs_ai">Play vs AI</button>
-                <button type="submit" name="game_mode" value="human_vs_random">Play vs Random Bot</button>
-                <button type="submit" name="game_mode" value="human_vs_human">Play vs Human</button>
+                <button type="submit" name="game_mode" value="human_vs_random">Play vs Random AI</button>
+                <button type="submit" name="game_mode" value="human_vs_human">Human vs Human</button>
             </form>
         </section>
     </main>

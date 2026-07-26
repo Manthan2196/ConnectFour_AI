@@ -91,12 +91,20 @@ def game_page():
 
     turn = session.get("turn", 1)
     winner = session.get("winner")
-    current_player = f"Player {turn}" if not winner else winner
+    mode = session.get("mode", "human_vs_ai")
+    if winner:
+        current_player = winner
+    elif mode == "human_vs_human":
+        current_player = f"Player {turn} Turn"
+    elif turn == 1:
+        current_player = "Your Turn"
+    else:
+        current_player = "Computer Turn"
 
     return render_template(
         "index.html",
         board=session["board"],
-        mode=session.get("mode", "human_vs_ai"),
+        mode=mode,
         difficulty=session.get("difficulty", "medium"),
         turn=turn,
         winner=winner,
