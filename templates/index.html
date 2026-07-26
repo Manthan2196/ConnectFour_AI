@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect Four Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body>
+    <main class="shell game-shell">
+        <section class="panel">
+            <div class="status-bar">
+                <div>
+                    <p class="eyebrow">Mode</p>
+                    <h2>{{ mode.replace('_', ' ').title() }}</h2>
+                </div>
+                <div>
+                    <p class="eyebrow">Difficulty</p>
+                    <h2>{{ difficulty.title() }}</h2>
+                </div>
+            </div>
+
+            <div class="banner">
+                {% if winner %}
+                    <strong>{{ winner }}</strong>
+                {% else %}
+                    <strong>Turn: {{ current_player }}</strong>
+                {% endif %}
+            </div>
+
+            <div class="controls">
+                {% for col in range(7) %}
+                    <form action="{{ url_for('make_move', col=col) }}" method="post">
+                        <button type="submit" {% if winner %}disabled{% endif %}>Drop {{ col + 1 }}</button>
+                    </form>
+                {% endfor %}
+            </div>
+
+            <div class="board">
+                {% for row in board %}
+                    {% for cell in row %}
+                        <div class="slot">
+                            <span class="piece {% if cell == 1 %}player-one{% elif cell == 2 %}player-two{% endif %}"></span>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+
+            <div class="footer-actions">
+                <a class="action-link" href="{{ url_for('init_board') }}">New game</a>
+                <a class="action-link" href="{{ url_for('reset') }}">Quit to home</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

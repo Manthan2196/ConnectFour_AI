@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Difficulty</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body>
+    <main class="shell">
+        <section class="panel">
+            <p class="eyebrow">Choose AI Depth</p>
+            <h1>Select Difficulty</h1>
+            <form action="{{ url_for('choose_difficulty') }}" method="post" class="mode-form">
+                <button type="submit" name="difficulty_level" value="easy">Easy</button>
+                <button type="submit" name="difficulty_level" value="medium">Medium</button>
+                <button type="submit" name="difficulty_level" value="hard">Hard</button>
+                <button type="submit" name="difficulty_level" value="random">Random Depth</button>
+            </form>
+            <a class="text-link" href="{{ url_for('home') }}">Back to home</a>
+        </section>
+    </main>
+</body>
+</html>
