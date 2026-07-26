@@ -1,6 +1,6 @@
 services:
   - type: web
     name: connectfour-ai
-    env: python
+    runtime: python
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn wsgi:app
